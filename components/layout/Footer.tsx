@@ -2,97 +2,100 @@
 import Link from "next/link";
 
 import {
-  Mic2,
+  ArrowUp,
   ArrowUpRight,
   ArrowRight,
+  Mic2,
   Flame,
-  Video,
   Clapperboard,
-  CalendarDays,
-  Camera,
-  BookOpen,
+  Film,
+  Video,
+  House,
   Users,
+  CalendarDays,
+  Images,
+  BookOpen,
   Mail,
-  MessageCircle,
-  Heart,
   ShieldCheck,
+  FileText,
   Sparkles,
   Laugh,
+  BriefcaseBusiness,
+  Heart,
+  Coffee,
+  Camera,
   Ticket,
-  ChevronRight,
+  CircleHelp,
+  Code2,
 } from "lucide-react";
 
-import {
-  FaYoutube,
-  FaFacebookF,
-  FaInstagram,
-} from "react-icons/fa";
 
-// ==========================================
-// BRAND CONFIGURATION
-// ==========================================
+// ==================================================
+// WEBSITE CONFIGURATION
+// ==================================================
 
-const brand = {
+const siteConfig = {
   name: "Mic Mein Mirchi",
   creator: "Abhishek Shrivastava",
   tagline: "Sach Bhi, Satire Bhi, Mirchi Bhi!",
+  copyrightYear: 2026,
+  description:
+    "Turning everyday life into laughter through stand-up comedy, desi humour, relatable stories and fearless satire.",
 };
 
-// ==========================================
+
+// ==================================================
 // QUICK LINKS
-// ==========================================
+// ==================================================
 
 const quickLinks = [
-  { title: "Home", href: "/" },
-  { title: "About Us", href: "/about" },
-  { title: "Stand-Up Comedy", href: "/stand-up" },
-  { title: "Comedy Videos", href: "/videos" },
-  { title: "Reels & Shorts", href: "/reels" },
-  { title: "Upcoming Shows", href: "/shows" },
-  { title: "Comedy Specials", href: "/specials" },
-  { title: "Contact Us", href: "/contact" },
-];
-
-// ==========================================
-// EXPLORE ITEMS
-// ==========================================
-
-const exploreItems = [
+  {
+    title: "Home",
+    href: "/",
+    icon: House,
+  },
+  {
+    title: "About Us",
+    href: "/about",
+    icon: Users,
+  },
+  {
+    title: "Stand-Up Comedy",
+    href: "/stand-up",
+    icon: Mic2,
+  },
   {
     title: "Comedy Videos",
-    description: "Your daily dose of laughter",
     href: "/videos",
     icon: Video,
   },
   {
     title: "Reels & Shorts",
-    description: "Small clips, big laughs",
     href: "/reels",
     icon: Clapperboard,
   },
   {
-    title: "Live Comedy Shows",
-    description: "Experience comedy live",
+    title: "Live Shows",
     href: "/shows",
     icon: CalendarDays,
   },
   {
     title: "Comedy Specials",
-    description: "Entertainment with extra mirchi",
     href: "/specials",
-    icon: Flame,
+    icon: Film,
   },
 ];
 
-// ==========================================
-// DISCOVER LINKS
-// ==========================================
 
-const discoverLinks = [
+// ==================================================
+// EXPLORE LINKS
+// ==================================================
+
+const exploreLinks = [
   {
-    title: "Photo Gallery",
+    title: "Gallery",
     href: "/gallery",
-    icon: Camera,
+    icon: Images,
   },
   {
     title: "Comedy Blog",
@@ -102,10 +105,10 @@ const discoverLinks = [
   {
     title: "Behind the Scenes",
     href: "/behind-the-scenes",
-    icon: Clapperboard,
+    icon: Camera,
   },
   {
-    title: "Our Community",
+    title: "Community",
     href: "/community",
     icon: Users,
   },
@@ -115,155 +118,220 @@ const discoverLinks = [
     icon: Ticket,
   },
   {
-    title: "Get in Touch",
+    title: "Contact Us",
     href: "/contact",
     icon: Mail,
   },
 ];
 
-// ==========================================
-// SOCIAL MEDIA CONFIGURATION
-// ==========================================
 
-const socialLinks = [
+// ==================================================
+// COMEDY CATEGORIES
+// ==================================================
+
+const comedyCategories = [
   {
-    name: "YouTube",
-    href: process.env.NEXT_PUBLIC_YOUTUBE_URL,
-    icon: FaYoutube,
-    style:
-      "hover:border-red-500 hover:bg-red-600 hover:shadow-red-600/30",
+    title: "Desi Comedy",
+    icon: Flame,
   },
   {
-    name: "Facebook",
-    href: process.env.NEXT_PUBLIC_FACEBOOK_URL,
-    icon: FaFacebookF,
-    style:
-      "hover:border-blue-500 hover:bg-blue-600 hover:shadow-blue-600/30",
+    title: "Family Comedy",
+    icon: Users,
   },
   {
-    name: "Instagram",
-    href: process.env.NEXT_PUBLIC_INSTAGRAM_URL,
-    icon: FaInstagram,
-    style:
-      "hover:border-pink-500 hover:bg-pink-600 hover:shadow-pink-600/30",
+    title: "Office Comedy",
+    icon: BriefcaseBusiness,
+  },
+  {
+    title: "Relationship Comedy",
+    icon: Heart,
+  },
+  {
+    title: "Daily Life Humour",
+    icon: Coffee,
+  },
+  {
+    title: "Social Satire",
+    icon: Laugh,
   },
 ];
 
-// ==========================================
-// FOOTER COMPONENT
-// ==========================================
+
+// ==================================================
+// LEGAL LINKS
+// ==================================================
+
+const legalLinks = [
+  {
+    title: "Privacy Policy",
+    href: "/privacy-policy",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Terms & Conditions",
+    href: "/terms-and-conditions",
+    icon: FileText,
+  },
+  {
+    title: "Contact",
+    href: "/contact",
+    icon: CircleHelp,
+  },
+];
+
+
+// ==================================================
+// MAIN FOOTER COMPONENT
+// ==================================================
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  // Static year prevents the Next.js
+  // blocking-prerender-current-time error.
 
-  const activeSocialLinks = socialLinks.filter(
-    (social) => social.href?.startsWith("https://"),
-  );
+  const currentYear = siteConfig.copyrightYear;
 
   return (
-    <footer className="relative isolate overflow-hidden border-t border-red-500/20 bg-[#080808] text-white">
+    <footer className="relative isolate overflow-hidden border-t border-white/10 bg-[#080808] text-white">
 
-      {/* BACKGROUND DECORATION */}
+
+      {/* =============================================
+          BACKGROUND DECORATIONS
+      ============================================= */}
 
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute -left-48 top-0 h-96 w-96 rounded-full bg-red-600/10 blur-[140px]" />
 
-        <div className="absolute -right-48 bottom-0 h-96 w-96 rounded-full bg-orange-600/10 blur-[140px]" />
+        {/* RED GLOW */}
 
-        <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-500/5 blur-[160px]" />
+        <div className="absolute -left-48 top-0 h-[500px] w-[500px] rounded-full bg-red-700/10 blur-[150px]" />
 
-        <div className="absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] bg-[size:30px_30px]" />
+
+        {/* ORANGE GLOW */}
+
+        <div className="absolute -right-48 bottom-0 h-[500px] w-[500px] rounded-full bg-orange-600/10 blur-[150px]" />
+
+
+        {/* BACKGROUND GRID */}
+
+        <div
+          className="absolute inset-0 opacity-[0.025]"
+          style={{
+            backgroundImage:
+              "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
+            backgroundSize: "50px 50px",
+          }}
+        />
+
+
+        {/* TOP GRADIENT LINE */}
+
+        <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-500 to-transparent" />
+
       </div>
 
-      {/* TOP GRADIENT LINE */}
 
-      <div className="h-[3px] w-full bg-gradient-to-r from-transparent via-red-600 to-transparent" />
+      {/* =============================================
+          TOP CALL TO ACTION
+      ============================================= */}
 
-      {/* ===================================== */}
-      {/* TOP CTA SECTION */}
-      {/* ===================================== */}
+      <section className="mx-auto max-w-7xl px-6 pt-16 lg:px-12">
 
-      <section className="mx-auto max-w-[1500px] px-5 pt-12 sm:px-8 lg:px-16 lg:pt-20">
+        <div className="relative overflow-hidden rounded-[2.5rem] border border-orange-500/20 bg-gradient-to-br from-red-950/50 via-neutral-950 to-orange-950/30 p-8 sm:p-12 lg:p-16">
 
-        <div className="relative overflow-hidden rounded-[2rem] border border-red-500/20 bg-gradient-to-br from-red-950/60 via-[#151010] to-orange-950/30 p-8 sm:p-12 lg:p-16">
+
+          {/* CTA BACKGROUND EFFECTS */}
 
           <div
             aria-hidden="true"
-            className="absolute -right-12 -top-12 h-64 w-64 rounded-full bg-red-600/20 blur-[100px]"
+            className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-orange-500/15 blur-[100px]"
           />
 
           <div
             aria-hidden="true"
-            className="absolute bottom-0 left-0 h-40 w-40 rounded-full bg-orange-500/10 blur-[80px]"
+            className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-red-600/15 blur-[100px]"
           />
+
+
+          {/* DECORATIVE MICROPHONE */}
+
+          <Mic2
+            aria-hidden="true"
+            strokeWidth={0.8}
+            className="pointer-events-none absolute -right-10 -top-10 h-72 w-72 rotate-12 text-orange-500/[0.06]"
+          />
+
 
           <div className="relative flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-center">
 
+
+            {/* CTA CONTENT */}
+
             <div className="max-w-3xl">
 
-              {/* BADGE */}
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/10 px-4 py-2">
 
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-orange-400">
+                <Flame className="h-4 w-4 text-orange-500" />
 
-                <Flame size={15} />
+                <span className="text-xs font-black uppercase tracking-[0.2em] text-orange-400">
 
-                Entertainment With Mirchi
+                  The Comedy Experience
+
+                </span>
 
               </div>
 
-              <h2 className="text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">
+              <h2 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
 
                 Life Is Serious.
 
-                <span className="mt-2 block bg-gradient-to-r from-red-500 via-orange-400 to-yellow-400 bg-clip-text text-transparent">
+                <span className="block bg-gradient-to-r from-red-500 via-orange-500 to-yellow-400 bg-clip-text text-transparent">
 
-                  Comedy Mein Mirchi Hai!
+                  We Are Not!
 
                 </span>
 
               </h2>
 
-              <p className="mt-5 max-w-2xl text-sm leading-7 text-neutral-400 sm:text-base">
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-400 sm:text-lg">
 
-                From everyday struggles to unexpected punchlines,
-                discover a world where relatable stories meet
-                fearless humour, desi comedy and social satire.
+                ज़िंदगी ने दिए Problems, हमने बना दिए Punchlines!
+                Discover comedy, laughter and a little extra mirchi
+                in every ordinary moment.
 
               </p>
 
             </div>
 
+
             {/* CTA BUTTONS */}
 
-            <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row lg:flex-col">
+            <div className="flex w-full shrink-0 flex-col gap-4 sm:w-auto sm:flex-row lg:flex-col">
 
               <Link
                 href="/videos"
-                className="group inline-flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-red-600 to-orange-500 px-8 py-4 font-bold text-white shadow-lg shadow-red-600/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-red-600/40"
+                className="group inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-red-600 to-orange-500 px-8 py-4 font-bold text-white shadow-xl shadow-red-500/10 transition duration-300 hover:scale-105 hover:shadow-orange-500/20"
               >
 
-                <Video size={20} />
+                <Clapperboard className="h-5 w-5" />
 
                 Watch Comedy
 
-                <ArrowUpRight
-                  size={18}
-                  className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-                />
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
 
               </Link>
 
               <Link
-                href="/booking"
-                className="inline-flex items-center justify-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-8 py-4 font-bold text-white transition-all duration-300 hover:border-orange-500/50 hover:bg-orange-500/10"
+                href="/reels"
+                className="group inline-flex items-center justify-center gap-3 rounded-full border border-white/15 bg-white/5 px-8 py-4 font-bold transition duration-300 hover:border-orange-500/40 hover:bg-orange-500/10"
               >
 
-                <Ticket size={20} />
+                <Video className="h-5 w-5 text-orange-400" />
 
-                Book a Show
+                Explore Reels
+
+                <ArrowUpRight className="h-5 w-5 text-orange-400 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
 
               </Link>
 
@@ -275,325 +343,283 @@ export default function Footer() {
 
       </section>
 
-      {/* ===================================== */}
-      {/* MAIN FOOTER CONTENT */}
-      {/* ===================================== */}
 
-      <div className="mx-auto grid max-w-[1500px] grid-cols-1 gap-12 px-5 py-16 sm:grid-cols-2 sm:px-8 lg:px-16 xl:grid-cols-[1.4fr_0.8fr_1.2fr_1fr]">
+      {/* =============================================
+          MAIN FOOTER CONTENT
+      ============================================= */}
 
-        {/* ===================================== */}
-        {/* BRAND INFORMATION */}
-        {/* ===================================== */}
+      <div className="mx-auto max-w-7xl px-6 py-20 lg:px-12">
 
-        <div>
+        <div className="grid grid-cols-1 gap-14 sm:grid-cols-2 xl:grid-cols-[1.5fr_1fr_1fr_1fr]">
 
-          <Link
-            href="/"
-            aria-label="Mic Mein Mirchi Home"
-            className="group inline-flex items-center gap-4"
-          >
 
-            {/* LOGO WITHOUT IMAGE */}
+          {/* =========================================
+              BRAND INFORMATION
+          ========================================= */}
 
-            <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-[1.6rem] border border-orange-400/30 bg-gradient-to-br from-red-600 via-red-700 to-orange-600 shadow-xl shadow-red-600/20 transition-transform duration-500 group-hover:rotate-6">
+          <div>
 
-              <Mic2
-                size={38}
-                strokeWidth={2.2}
-                className="text-white"
-              />
+            <Link
+              href="/"
+              aria-label="Mic Mein Mirchi Home"
+              className="group inline-flex items-center gap-4"
+            >
 
-              <div className="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#080808] bg-yellow-400">
 
-                <Flame
-                  size={17}
-                  className="fill-red-600 text-red-600"
+              {/* BRAND ICON */}
+
+              <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-[1.4rem] border border-orange-500/30 bg-gradient-to-br from-red-600/30 via-orange-500/10 to-black shadow-lg shadow-orange-500/10 transition duration-500 group-hover:rotate-6 group-hover:scale-105">
+
+                <Mic2
+                  strokeWidth={1.6}
+                  className="h-9 w-9 text-orange-400"
                 />
+
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-2 -top-2 text-2xl"
+                >
+                  🌶️
+                </span>
+
+              </div>
+
+
+              {/* BRAND NAME */}
+
+              <div>
+
+                <p className="text-lg font-black uppercase tracking-wider text-white">
+
+                  Mic Mein
+
+                </p>
+
+                <p className="bg-gradient-to-r from-red-500 via-orange-500 to-yellow-400 bg-clip-text text-3xl font-black uppercase leading-none tracking-tight text-transparent">
+
+                  Mirchi
+
+                </p>
+
+              </div>
+
+            </Link>
+
+
+            {/* BRAND DESCRIPTION */}
+
+            <p className="mt-8 max-w-sm text-sm leading-8 text-neutral-400">
+
+              {siteConfig.description}
+
+            </p>
+
+
+            {/* TAGLINE */}
+
+            <div className="mt-6 rounded-2xl border border-orange-500/15 bg-orange-500/[0.04] p-5">
+
+              <div className="flex items-center gap-3">
+
+                <Flame className="h-5 w-5 shrink-0 text-orange-500" />
+
+                <p className="text-sm font-black leading-relaxed text-orange-400">
+
+                  {siteConfig.tagline}
+
+                </p>
 
               </div>
 
             </div>
 
-            {/* BRAND NAME */}
 
-            <div>
+            {/* CREATOR INFORMATION */}
 
-              <h2 className="text-2xl font-black leading-none tracking-tight sm:text-3xl">
+            <div className="mt-8">
 
-                Mic Mein
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-neutral-500">
 
-              </h2>
+                Created By
 
-              <span className="mt-1 block bg-gradient-to-r from-red-500 to-orange-400 bg-clip-text text-4xl font-black italic text-transparent">
+              </p>
 
-                Mirchi
+              <p className="mt-2 text-lg font-black text-white">
 
-              </span>
+                {siteConfig.creator}
 
-              <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.25em] text-yellow-400">
+              </p>
 
-                Stand-Up Comedy
+              <p className="mt-1 text-sm text-neutral-500">
+
+                Creator & Storyteller
 
               </p>
 
             </div>
 
-          </Link>
-
-          <p className="mt-7 text-sm leading-8 text-neutral-400">
-
-            Mic Mein Mirchi is an independent comedy and
-            entertainment platform celebrating stand-up comedy,
-            observational humour, relatable Indian stories,
-            witty punchlines and meaningful social satire.
-
-          </p>
-
-          {/* TAGLINE */}
-
-          <div className="mt-6 rounded-2xl border border-orange-500/15 bg-orange-500/5 p-5">
-
-            <div className="flex items-start gap-3">
-
-              <Sparkles
-                size={21}
-                className="mt-1 shrink-0 text-yellow-400"
-              />
-
-              <div>
-
-                <p className="text-sm font-bold leading-6 text-orange-400">
-
-                  {brand.tagline}
-
-                </p>
-
-                <p className="mt-2 text-xs leading-6 text-neutral-500">
-
-                  Turning everyday life into laughter,
-                  one punchline at a time.
-
-                </p>
-
-              </div>
-
-            </div>
-
           </div>
 
-          {/* CREATOR */}
 
-          <div className="mt-7">
+          {/* =========================================
+              QUICK LINKS
+          ========================================= */}
 
-            <p className="text-xs font-semibold uppercase tracking-widest text-neutral-500">
+          <div>
 
-              Created By
+            <div className="mb-8">
 
-            </p>
+              <h3 className="text-xl font-black">
 
-            <h3 className="mt-2 text-lg font-bold text-white">
-
-              {brand.creator}
-
-            </h3>
-
-            <p className="mt-1 text-sm text-neutral-400">
-
-              Creator | Storyteller | Comedy
-
-            </p>
-
-          </div>
-
-          {/* SOCIAL MEDIA */}
-
-          {activeSocialLinks.length > 0 && (
-
-            <div className="mt-8">
-
-              <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-neutral-400">
-
-                Follow The Mirchi
+                Quick Links
 
               </h3>
 
-              <div className="flex flex-wrap items-center gap-3">
-
-                {activeSocialLinks.map((social) => {
-                  const Icon = social.icon;
-
-                  return (
-                    <a
-                      key={social.name}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Follow Mic Mein Mirchi on ${social.name}`}
-                      title={social.name}
-                      className={`flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${social.style}`}
-                    >
-
-                      <Icon size={20} />
-
-                    </a>
-                  );
-                })}
-
-              </div>
+              <div className="mt-3 h-1 w-10 rounded-full bg-gradient-to-r from-red-600 to-orange-500" />
 
             </div>
 
-          )}
+            <nav aria-label="Footer quick links">
 
-        </div>
+              <ul className="space-y-5">
 
-        {/* ===================================== */}
-        {/* QUICK LINKS */}
-        {/* ===================================== */}
+                {quickLinks.map((item) => {
+                  const Icon = item.icon;
 
-        <nav aria-label="Footer quick links">
+                  return (
+                    <li key={item.href}>
 
-          <h3 className="text-2xl font-black">
+                      <Link
+                        href={item.href}
+                        className="group flex items-center gap-3 text-sm font-medium text-neutral-400 transition duration-300 hover:translate-x-1 hover:text-orange-400"
+                      >
 
-            Quick Links
+                        <Icon
+                          aria-hidden="true"
+                          className="h-[18px] w-[18px] shrink-0 text-neutral-600 transition group-hover:text-orange-500"
+                        />
 
-          </h3>
+                        <span>
+                          {item.title}
+                        </span>
 
-          <div className="mb-8 mt-3 h-1 w-12 rounded-full bg-gradient-to-r from-red-600 to-orange-400" />
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="ml-auto h-4 w-4 shrink-0 opacity-0 transition group-hover:opacity-100"
+                        />
 
-          <ul className="space-y-5">
+                      </Link>
 
-            {quickLinks.map((link) => (
+                    </li>
+                  );
+                })}
 
-              <li key={link.href}>
+              </ul>
 
-                <Link
-                  href={link.href}
-                  className="group flex items-center gap-3 text-sm font-medium text-neutral-400 transition-colors duration-300 hover:text-orange-400"
-                >
-
-                  <ChevronRight
-                    size={15}
-                    className="text-red-500 transition-transform duration-300 group-hover:translate-x-1"
-                  />
-
-                  {link.title}
-
-                </Link>
-
-              </li>
-
-            ))}
-
-          </ul>
-
-        </nav>
-
-        {/* ===================================== */}
-        {/* EXPLORE */}
-        {/* ===================================== */}
-
-        <nav aria-label="Explore comedy content">
-
-          <h3 className="text-2xl font-black">
-
-            Explore
-
-          </h3>
-
-          <div className="mb-8 mt-3 h-1 w-12 rounded-full bg-gradient-to-r from-red-600 to-orange-400" />
-
-          <div className="space-y-4">
-
-            {exploreItems.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-red-500/30 hover:bg-red-500/5"
-                >
-
-                  {/* ICON */}
-
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-red-500/15 bg-gradient-to-br from-red-500/20 to-orange-500/10">
-
-                    <Icon
-                      size={23}
-                      className="text-orange-400 transition-transform duration-300 group-hover:scale-110"
-                    />
-
-                  </div>
-
-                  {/* CONTENT */}
-
-                  <div className="min-w-0 flex-1">
-
-                    <h4 className="text-sm font-bold text-white transition-colors group-hover:text-orange-400">
-
-                      {item.title}
-
-                    </h4>
-
-                    <p className="mt-1 text-xs leading-5 text-neutral-500">
-
-                      {item.description}
-
-                    </p>
-
-                  </div>
-
-                  <ArrowUpRight
-                    size={15}
-                    className="shrink-0 text-neutral-600 transition-colors group-hover:text-orange-400"
-                  />
-
-                </Link>
-              );
-            })}
+            </nav>
 
           </div>
 
-        </nav>
 
-        {/* ===================================== */}
-        {/* DISCOVER MORE */}
-        {/* ===================================== */}
+          {/* =========================================
+              EXPLORE SECTION
+          ========================================= */}
 
-        <div>
+          <div>
 
-          <h3 className="text-2xl font-black">
+            <div className="mb-8">
 
-            Discover More
+              <h3 className="text-xl font-black">
 
-          </h3>
+                Explore
 
-          <div className="mb-8 mt-3 h-1 w-12 rounded-full bg-gradient-to-r from-red-600 to-orange-400" />
+              </h3>
 
-          <nav aria-label="Discover more">
+              <div className="mt-3 h-1 w-10 rounded-full bg-gradient-to-r from-red-600 to-orange-500" />
 
-            <ul className="space-y-5">
+            </div>
 
-              {discoverLinks.map((item) => {
+            <nav aria-label="Explore Mic Mein Mirchi">
+
+              <ul className="space-y-5">
+
+                {exploreLinks.map((item) => {
+                  const Icon = item.icon;
+
+                  return (
+                    <li key={item.href}>
+
+                      <Link
+                        href={item.href}
+                        className="group flex items-center gap-3 text-sm font-medium text-neutral-400 transition duration-300 hover:translate-x-1 hover:text-orange-400"
+                      >
+
+                        <Icon
+                          aria-hidden="true"
+                          className="h-[18px] w-[18px] shrink-0 text-neutral-600 transition group-hover:text-orange-500"
+                        />
+
+                        <span>
+                          {item.title}
+                        </span>
+
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="ml-auto h-4 w-4 shrink-0 opacity-0 transition group-hover:opacity-100"
+                        />
+
+                      </Link>
+
+                    </li>
+                  );
+                })}
+
+              </ul>
+
+            </nav>
+
+          </div>
+
+
+          {/* =========================================
+              COMEDY CATEGORIES
+          ========================================= */}
+
+          <div>
+
+            <div className="mb-8">
+
+              <h3 className="text-xl font-black">
+
+                Comedy Categories
+
+              </h3>
+
+              <div className="mt-3 h-1 w-10 rounded-full bg-gradient-to-r from-red-600 to-orange-500" />
+
+            </div>
+
+            <ul className="space-y-3">
+
+              {comedyCategories.map((item) => {
                 const Icon = item.icon;
 
                 return (
-                  <li key={item.href}>
+                  <li
+                    key={item.title}
+                    className="group flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.025] px-4 py-3 transition duration-300 hover:border-orange-500/20 hover:bg-orange-500/5"
+                  >
 
-                    <Link
-                      href={item.href}
-                      className="group flex items-center gap-3 text-sm text-neutral-400 transition-colors duration-300 hover:text-orange-400"
-                    >
+                    <Icon
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0 text-orange-500"
+                    />
 
-                      <Icon
-                        size={18}
-                        className="shrink-0 text-orange-500 transition-transform group-hover:scale-110"
-                      />
+                    <span className="text-xs font-semibold text-neutral-400 transition group-hover:text-orange-400">
 
                       {item.title}
 
-                    </Link>
+                    </span>
 
                   </li>
                 );
@@ -601,82 +627,41 @@ export default function Footer() {
 
             </ul>
 
-          </nav>
-
-          {/* CONTACT WIDGET */}
-
-          <div className="mt-8 rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-transparent p-5">
-
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-red-500/10">
-
-              <MessageCircle
-                size={24}
-                className="text-orange-400"
-              />
-
-            </div>
-
-            <h4 className="font-bold text-white">
-
-              Let&apos;s Connect!
-
-            </h4>
-
-            <p className="mt-2 text-xs leading-6 text-neutral-400">
-
-              For collaborations, comedy events,
-              creative projects and general enquiries.
-
-            </p>
-
-            <Link
-              href="/contact"
-              className="group mt-4 inline-flex items-center gap-2 text-sm font-bold text-orange-400 transition-colors hover:text-yellow-400"
-            >
-
-              Get in Touch
-
-              <ArrowRight
-                size={15}
-                className="transition-transform group-hover:translate-x-1"
-              />
-
-            </Link>
-
           </div>
 
         </div>
 
       </div>
 
-      {/* ===================================== */}
-      {/* BRAND VALUES */}
-      {/* ===================================== */}
 
-      <section className="border-y border-white/5 bg-white/[0.02]">
+      {/* =============================================
+          BRAND FEATURES STRIP
+      ============================================= */}
 
-        <div className="mx-auto grid max-w-[1500px] grid-cols-2 gap-6 px-5 py-8 sm:px-8 lg:grid-cols-4 lg:px-16">
+      <section className="border-y border-white/[0.06] bg-white/[0.015]">
+
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-10 lg:grid-cols-4 lg:px-12">
 
           {[
             {
-              icon: Laugh,
-              title: "Unlimited Laughter",
-              text: "Comedy with personality",
+              icon: Mic2,
+              title: "Stand-Up Comedy",
+              description: "Stories With Punchlines",
             },
             {
               icon: Flame,
-              title: "Pure Desi Mirchi",
-              text: "Original Indian humour",
+              title: "Desi Humour",
+              description: "Extra Mirchi",
             },
             {
-              icon: Mic2,
-              title: "Creative Expression",
-              text: "Stories worth sharing",
+              icon: Laugh,
+              title: "Relatable Comedy",
+              description: "Everyday Entertainment",
             },
             {
-              icon: Heart,
-              title: "Made for Everyone",
-              text: "Connecting through comedy",
+              icon: Sparkles,
+              title: "Creative Satire",
+              description: "Humour With Meaning",
             },
           ].map((item) => {
             const Icon = item.icon;
@@ -687,18 +672,15 @@ export default function Footer() {
                 className="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left"
               >
 
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-orange-500/10 bg-orange-500/10">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-orange-500/15 bg-orange-500/[0.07]">
 
-                  <Icon
-                    size={23}
-                    className="text-orange-400"
-                  />
+                  <Icon className="h-6 w-6 text-orange-500" />
 
                 </div>
 
                 <div>
 
-                  <h4 className="text-sm font-bold text-white">
+                  <h4 className="text-sm font-black text-white">
 
                     {item.title}
 
@@ -706,7 +688,7 @@ export default function Footer() {
 
                   <p className="mt-1 text-xs text-neutral-500">
 
-                    {item.text}
+                    {item.description}
 
                   </p>
 
@@ -720,28 +702,73 @@ export default function Footer() {
 
       </section>
 
-      {/* ===================================== */}
-      {/* COPYRIGHT AND LEGAL LINKS */}
-      {/* ===================================== */}
 
-      <div className="mx-auto max-w-[1500px] px-5 py-8 sm:px-8 lg:px-16">
+      {/* =============================================
+          FOOTER PUNCHLINE
+      ============================================= */}
 
-        <div className="flex flex-col items-center justify-between gap-6 text-center lg:flex-row lg:text-left">
+      <section className="mx-auto max-w-7xl px-6 py-16 text-center lg:px-12">
+
+        <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10">
+
+          <Laugh
+            strokeWidth={1.5}
+            className="h-8 w-8 text-orange-400"
+          />
+
+        </div>
+
+        <p className="text-xs font-black uppercase tracking-[0.3em] text-orange-400">
+
+          A Little More Mirchi
+
+        </p>
+
+        <blockquote className="mx-auto mt-5 max-w-4xl text-2xl font-black leading-relaxed sm:text-3xl lg:text-4xl">
+
+          “हँसी भी देसी,
+
+          <span className="ml-2 bg-gradient-to-r from-red-500 via-orange-500 to-yellow-400 bg-clip-text text-transparent">
+
+            पंचलाइन भी तीखी!”
+
+          </span>
+
+        </blockquote>
+
+        <p className="mt-5 text-sm leading-relaxed text-neutral-500">
+
+          Because life deserves a little less stress
+          and a lot more laughter.
+
+        </p>
+
+      </section>
+
+
+      {/* =============================================
+          COPYRIGHT AND LEGAL SECTION
+      ============================================= */}
+
+      <div className="border-t border-white/10">
+
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-6 py-8 lg:flex-row lg:px-12">
+
 
           {/* COPYRIGHT */}
 
-          <div>
+          <div className="text-center lg:text-left">
 
-            <p className="text-sm leading-6 text-neutral-500">
+            <p className="text-sm font-medium text-neutral-500">
 
               © {currentYear}{" "}
 
               <Link
                 href="/"
-                className="font-bold text-orange-400 hover:text-yellow-400"
+                className="font-bold text-orange-400 transition hover:text-orange-300"
               >
 
-                {brand.name}
+                {siteConfig.name}
 
               </Link>
 
@@ -751,91 +778,94 @@ export default function Footer() {
 
             <p className="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-neutral-600 lg:justify-start">
 
-              Created with
+              <Code2 className="h-4 w-4 text-orange-500" />
 
-              <Heart
-                size={12}
-                className="fill-red-500 text-red-500"
-              />
+              Designed with Creativity & Passion
 
-              laughter, creativity and a little mirchi in India.
+              <span aria-hidden="true" className="text-orange-500">
+                •
+              </span>
+
+              Made in India 🇮🇳
 
             </p>
 
           </div>
 
+
           {/* LEGAL LINKS */}
 
           <nav
-            aria-label="Legal navigation"
-            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3"
+            aria-label="Legal information"
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-4"
           >
 
-            <Link
-              href="/privacy-policy"
-              className="flex items-center gap-2 text-xs text-neutral-500 transition-colors hover:text-orange-400"
-            >
+            {legalLinks.map((item) => {
+              const Icon = item.icon;
 
-              <ShieldCheck size={15} />
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="group flex items-center gap-2 text-xs font-medium text-neutral-500 transition hover:text-orange-400"
+                >
 
-              Privacy Policy
+                  <Icon
+                    aria-hidden="true"
+                    className="h-4 w-4 transition group-hover:text-orange-500"
+                  />
 
-            </Link>
+                  {item.title}
 
-            <span
-              aria-hidden="true"
-              className="hidden h-1 w-1 rounded-full bg-neutral-600 sm:block"
-            />
-
-            <Link
-              href="/terms-and-conditions"
-              className="text-xs text-neutral-500 transition-colors hover:text-orange-400"
-            >
-
-              Terms & Conditions
-
-            </Link>
-
-            <span
-              aria-hidden="true"
-              className="hidden h-1 w-1 rounded-full bg-neutral-600 sm:block"
-            />
-
-            <Link
-              href="/contact"
-              className="text-xs text-neutral-500 transition-colors hover:text-orange-400"
-            >
-
-              Contact
-
-            </Link>
+                </Link>
+              );
+            })}
 
           </nav>
 
-          {/* BOTTOM BRAND */}
 
-          <div className="flex items-center gap-2">
+          {/* BACK TO TOP */}
 
-            <Flame
-              size={18}
-              className="text-red-500"
-            />
+          <Link
+            href="#top"
+            aria-label="Back to top of page"
+            className="group inline-flex shrink-0 items-center gap-3 rounded-full border border-orange-500/20 bg-orange-500/[0.05] px-5 py-3 text-xs font-bold text-orange-400 transition duration-300 hover:border-orange-500 hover:bg-orange-500 hover:text-black"
+          >
 
-            <span className="text-sm font-black italic text-orange-400">
+            Back to Top
 
-              Keep Laughing!
+            <ArrowUp className="h-4 w-4 transition-transform group-hover:-translate-y-1" />
 
-            </span>
-
-          </div>
+          </Link>
 
         </div>
 
       </div>
 
-      {/* BOTTOM GRADIENT LINE */}
 
-      <div className="h-1 w-full bg-gradient-to-r from-red-700 via-orange-500 to-yellow-500" />
+      {/* =============================================
+          BOTTOM GRADIENT LINE
+      ============================================= */}
+
+      <div
+        aria-hidden="true"
+        className="h-1 w-full bg-gradient-to-r from-red-700 via-orange-500 to-yellow-400"
+      />
+
+
+      {/* =============================================
+          FINAL BRAND SIGNATURE
+      ============================================= */}
+
+      <div className="bg-black px-6 py-4 text-center">
+
+        <p className="text-[10px] font-black uppercase tracking-[0.35em] text-neutral-600">
+
+          Mic Mein Mirchi — The Art of Laughter
+
+        </p>
+
+      </div>
 
     </footer>
   );
